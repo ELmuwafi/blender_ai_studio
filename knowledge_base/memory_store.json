@@ -1,0 +1,214 @@
+{
+  "skills": [
+    {
+      "topic": "اصنع رجل بعضلات",
+      "topic_norm": "اصنع رجل بعضلات",
+      "tokens": [
+        "بعضلات",
+        "رجل"
+      ],
+      "source": "web",
+      "content": "No extra web snippet needed; rely on studio_toolkit for: اصنع رجل بعضلات",
+      "updated_at": "2026-12-14 22:13:18"
+    },
+    {
+      "topic": "رجل رياضي بعضلات قوية يرتدي شورت أزرق ويستعرض عضلات ذراعيه",
+      "topic_norm": "رجل رياضي بعضلات قويه يرتدي شورت ازرق ويستعرض عضلات ذراعيه",
+      "tokens": [
+        "رياضي",
+        "قويه",
+        "عضلات",
+        "يرتدي",
+        "شورت",
+        "ويستعرض",
+        "بعضلات",
+        "رجل",
+        "ازرق",
+        "ذراعيه"
+      ],
+      "source": "web+youtube",
+      "content": "Use studio_toolkit anatomical proportions for: رجل رياضي بعضلات قوية يرتدي شورت أزرق ويستعرض عضلات ذراعيه",
+      "updated_at": "2026-12-14 22:40:15"
+    },
+    {
+      "topic": "روبوت مستقبلي معدني متطور بعيون مضيئة يتحرك ويلوّح بيده",
+      "topic_norm": "روبوت مستقبلي معدني متطور بعيون مضيئه يتحرك ويلوح بيده",
+      "tokens": [
+        "مضيئه",
+        "روبوت",
+        "بيده",
+        "متطور",
+        "ويلوح",
+        "يتحرك",
+        "مستقبلي",
+        "بعيون",
+        "معدني"
+      ],
+      "source": "web+youtube",
+      "content": "Use studio_toolkit anatomical proportions for: روبوت مستقبلي معدني متطور بعيون مضيئة يتحرك ويلوّح بيده",
+      "updated_at": "2026-12-14 22:41:26"
+    },
+    {
+      "topic": "سيارة رياضية انسيابية حمراء بإطارات سوداء ومصابيح مضيئة تتحرك للأمام",
+      "topic_norm": "سياره رياضيه انسيابيه حمراء باطارات سوداء ومصابيح مضيئه تتحرك للامام",
+      "tokens": [
+        "انسيابيه",
+        "حمراء",
+        "مضيئه",
+        "سوداء",
+        "ومصابيح",
+        "باطارات",
+        "سياره",
+        "للامام",
+        "تتحرك",
+        "رياضيه"
+      ],
+      "source": "web+youtube",
+      "content": "Use studio_toolkit anatomical proportions for: سيارة رياضية انسيابية حمراء بإطارات سوداء ومصابيح مضيئة تتحرك للأمام",
+      "updated_at": "2026-12-14 22:42:02"
+    }
+  ],
+  "error_fixes": [
+    {
+      "error": "NameError: name 'create_part' is not defined. Did you mean: 'create_pivot'?",
+      "error_norm": "nameerror name create_part is not defined did you mean create_pivot",
+      "tokens": [
+        "create_part",
+        "you",
+        "mean",
+        "create_pivot",
+        "name",
+        "is",
+        "defined",
+        "nameerror",
+        "not",
+        "did"
+      ],
+      "solution": "Use studio_toolkit anatomical proportions for: NameError: name 'create_part' is not defined. Did you mean: 'create_pivot'?",
+      "saved_at": "2026-12-14 22:45:08"
+    },
+    {
+      "error": "blender 4 python bpy error",
+      "error_norm": "blender 4 python bpy error",
+      "tokens": [],
+      "solution": "Use studio_toolkit anatomical proportions for: blender 4 python bpy error",
+      "saved_at": "2026-12-14 22:47:50"
+    },
+    {
+      "error": "TypeError: add_part() got an unexpected keyword argument 'start'",
+      "error_norm": "typeerror add_part got an unexpected keyword argument start",
+      "tokens": [
+        "typeerror",
+        "add_part",
+        "unexpected",
+        "got",
+        "argument",
+        "an",
+        "keyword",
+        "start"
+      ],
+      "solution": "Use studio_toolkit anatomical proportions for: TypeError: add_part() got an unexpected keyword argument 'start'",
+      "saved_at": "2026-12-14 22:50:36"
+    }
+  ],
+  "successful_scripts": [
+    {
+      "prompt": "اصنع رجل بعضلات",
+      "prompt_norm": "اصنع رجل بعضلات",
+      "tokens": [
+        "بعضلات",
+        "رجل"
+      ],
+      "code": "import bpy\nfrom studio_toolkit import *\n\nclear_scene()\nsetup_studio()\n\nskin = make_material(\"Skin\", color=(0.76, 0.50, 0.36, 1.0), roughness=0.42, subsurface=0.35)\nshorts_mat = make_material(\"Shorts\", color=(0.1, 0.25, 0.65, 1.0), roughness=0.65)\n\nroot = create_pivot(\"Root\", (0, 0, 0.95))\nr_shoulder = create_pivot(\"R_Shoulder\", (0.27, 0, 1.44), parent=root)\nl_shoulder = create_pivot(\"L_Shoulder\", (-0.27, 0, 1.44), parent=root)\nr_elbow = create_pivot(\"R_Elbow\", (0.45, 0, 1.24), parent=r_shoulder)\nl_elbow = create_pivot(\"L_Elbow\", (-0.45, 0, 1.24), parent=l_shoulder)\nr_hand = create_pivot(\"R_Hand\", (0.55, 0, 1.0), parent=r_elbow)\nl_hand = create_pivot(\"L_Hand\", (-0.55, 0, 1.0), parent=l_elbow)\n\ntorso = create_organic_part(\"Torso\", [\n    {\"loc\": (0.11, -0.07, 1.38), \"scale\": (0.13, 0.10, 0.11), \"rot\": (0, 0, -10)},\n    {\"loc\": (-0.11, -0.07, 1.38), \"scale\": (0.13, 0.10, 0.11), \"rot\": (0, 0, 10)},\n    {\"loc\": (0.0, 0.02, 1.24), \"scale\": (0.19, 0.13, 0.22), \"rot\": (0, 0, 0)},\n], material=skin, parent=root)\n\nr_arm = create_organic_part(\"R_Arm\", [\n    {\"loc\": (0.30, 0.0, 1.42), \"scale\": (0.09, 0.09, 0.10), \"rot\": (0, 0, 0)},\n    {\"loc\": (0.34, -0.02, 1.24), \"scale\": (0.07, 0.08, 0.14), \"rot\": (0, 10, 0)},\n], material=skin, parent=r_shoulder)\n\nl_arm = create_organic_part(\"L_Arm\", [\n    {\"loc\": (-0.30, 0.0, 1.42), \"scale\": (0.09, 0.09, 0.10), \"rot\": (0, 0, 0)},\n    {\"loc\": (-0.34, -0.02, 1.24), \"scale\": (0.07, 0.08, 0.14), \"rot\": (0, -10, 0)},\n], material=skin, parent=l_shoulder)\n\nr_leg = create_organic_part(\"R_Leg\", [\n    {\"loc\": (0.15, -0.15, 0.85), \"scale\": (0.12, 0.15, 0.12), \"rot\": (0, 0, 0)},\n    {\"loc\": (0.15, -0.35, 0.65), \"scale\": (0.10, 0.12, 0.10), \"rot\": (0, 0, 0)},\n], material=skin, parent=root)\n\nl_leg = create_organic_part(\"L_Leg\", [\n    {\"loc\": (-0.15, -0.15, 0.85), \"scale\": (0.12, 0.15, 0.12), \"rot\": (0, 0, 0)},\n    {\"loc\": (-0.15, -0.35, 0.65), \"scale\": (0.10, 0.12, 0.10), \"rot\": (0, 0, 0)},\n], material=skin, parent=root)\n\nshorts = create_organic_part(\"Shorts\", [\n    {\"loc\": (0.15, -0.45, 0.75), \"scale\": (0.25, 0.15, 0.10), \"rot\": (0, 0, 0)},\n    {\"loc\": (-0.15, -0.45, 0.75), \"scale\": (0.25, 0.15, 0.10), \"rot\": (0, 0, 0)},\n    {\"loc\": (0.0, -0.65, 0.75), \"scale\": (0.35, 0.10, 0.10), \"rot\": (0, 0, 0)},\n], material=shorts_mat, parent=root)\n\nanimate_rotation(r_shoulder, {1: (0, 0, 0), 40: (-70, 0, -20), 80: (-70, 0, -20), 120: (0, 0, 0)})\nanimate_rotation(l_shoulder, {1: (0, 0, 0), 40: (-70, 0, 20), 80: (-70, 0, 20), 120: (0, 0, 0)})\nanimate_rotation(r_elbow, {1: (0, 0, 0), 40: (-100, 0, 0), 80: (-100, 0, 0), 120: (0, 0, 0)})\nanimate_rotation(l_elbow, {1: (0, 0, 0), 40: (-100, 0, 0), 80: (-100, 0, 0), 120: (0, 0, 0)})",
+      "saved_at": "2026-12-14 22:13:42"
+    },
+    {
+      "prompt": "رجل رياضي بعضلات قوية يرتدي شورت أزرق ويستعرض عضلات ذراعيه",
+      "prompt_norm": "رجل رياضي بعضلات قويه يرتدي شورت ازرق ويستعرض عضلات ذراعيه",
+      "tokens": [
+        "رياضي",
+        "قويه",
+        "عضلات",
+        "يرتدي",
+        "شورت",
+        "ويستعرض",
+        "بعضلات",
+        "رجل",
+        "ازرق",
+        "ذراعيه"
+      ],
+      "code": "from studio_toolkit import *\n\nclear_scene()\nsetup_studio(bg_color=(0.04, 0.045, 0.065), add_pedestal=True)\n\n# Materials\nblue_material = make_material(\"Blue Material\", color=(0.0, 0.0, 1.0, 1), metallic=0.0, roughness=0.45)\nskin_material = make_material(\"Skin Material\", color=(1.0, 0.8, 0.6, 1), metallic=0.0, roughness=0.3)\nshirt_material = make_material(\"Shirt Material\", color=(0.2, 0.2, 0.7, 1), metallic=0.0, roughness=0.2)\nshorts_material = make_material(\"Shorts Material\", color=(0.1, 0.1, 0.1, 1), metallic=0.0, roughness=0.5)\nshoe_material = make_material(\"Shoe Material\", color=(0.8, 0.8, 0.8, 1), metallic=0.0, roughness=0.1)\n\n# Body\ncreate_organic_part(\"Torso\", [{\"loc\": (0, 0, 1.1), \"scale\": (0.5, 0.3, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Head\", [{\"loc\": (0, 0, 1.73), \"scale\": (0.2, 0.2, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Chest\", [{\"loc\": (0, 0, 1.3), \"scale\": (0.6, 0.2, 0.4), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Abs\", [{\"loc\": (0, 0, 1.15), \"scale\": (0.4, 0.1, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Legs\nsculpt_limb(\"Thigh\", start=(0.26, 0, 0.5), end=(0.26, 0, 0.94), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Calf\", start=(0.26, 0, 0.94), end=(0.26, 0, 0.50), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\nsculpt_limb(\"Thigh\", start=(-0.26, 0, 0.5), end=(-0.26, 0, 0.94), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Calf\", start=(-0.26, 0, 0.94), end=(-0.26, 0, 0.50), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\n\n# Arms\nsculpt_limb(\"Upper Arm\", start=(0.26, 0, 1.46), end=(0.26, 0, 1.52), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Forearm\", start=(0.26, 0, 1.52), end=(0.26, 0, 1.62), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\nsculpt_limb(\"Upper Arm\", start=(-0.26, 0, 1.46), end=(-0.26, 0, 1.52), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Forearm\", start=(-0.26, 0, 1.52), end=(-0.26, 0, 1.62), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\n\n# Shirt\ncreate_organic_part(\"Shirt\", [{\"loc\": (0, 0, 1.4), \"scale\": (0.7, 0.4, 0.7), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shirt_material, resolution=0.03, smooth_iters=5)\n\n# Shorts\ncreate_organic_part(\"Shorts\", [{\"loc\": (0, 0, 1.1), \"scale\": (0.5, 0.2, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shorts_material, resolution=0.03, smooth_iters=5)\n\n# Shoes\ncreate_organic_part(\"Shoe\", [{\"loc\": (0.26, 0, 0.12), \"scale\": (0.1, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shoe_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Shoe\", [{\"loc\": (-0.26, 0, 0.12), \"scale\": (0.1, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shoe_material, resolution=0.03, smooth_iters=5)\n\n# Eyes\ncreate_organic_part(\"Eye\", [{\"loc\": (0.04, -0.105, 1.73), \"scale\": (0.02, 0.02, 0.02), \"rot\": (0, 0, 0), \"type\": \"BALL\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Eye\", [{\"loc\": (-0.04, -0.105, 1.73), \"scale\": (0.02, 0.02, 0.02), \"rot\": (0, 0, 0), \"type\": \"BALL\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Hair\ncreate_organic_part(\"Hair\", [{\"loc\": (0.05, 0.1, 1.8), \"scale\": (0.05, 0.05, 0.05), \"rot\": (0, 0, 0), \"type\": \"BALL\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Hair\", [{\"loc\": (-0.05, 0.1, 1.8), \"scale\": (0.05, 0.05, 0.05), \"rot\": (0, 0, 0), \"type\": \"BALL\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Belt\ncreate_organic_part(\"Belt\", [{\"loc\": (0, 0, 1.2), \"scale\": (0.1, 0.05, 0.05), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Shoes\ncreate_organic_part(\"Shoe\", [{\"loc\": (0.26, 0, 0.12), \"scale\": (0.1, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shoe_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Shoe\", [{\"loc\": (-0.26, 0, 0.12), \"scale\": (0.1, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shoe_material, resolution=0.03, smooth_iters=5)\n\n# Animation\nanimate_rotation(create_pivot(\"Arm Pivot\", loc=(0.26, 0, 1.46)), {100: (0, 0, 0), 200: (0, 360, 0)})\nanimate_rotation(create_pivot(\"Leg Pivot\", loc=(0.26, 0, 0.5)), {100: (0, 0, 0), 200: (0, 360, 0)})",
+      "score": 8.5,
+      "saved_at": "2026-12-14 22:51:12"
+    },
+    {
+      "prompt": "روبوت مستقبلي معدني متطور بعيون مضيئة يتحرك ويلوّح بيده",
+      "prompt_norm": "روبوت مستقبلي معدني متطور بعيون مضيئه يتحرك ويلوح بيده",
+      "tokens": [
+        "مضيئه",
+        "روبوت",
+        "بيده",
+        "متطور",
+        "ويلوح",
+        "يتحرك",
+        "مستقبلي",
+        "بعيون",
+        "معدني"
+      ],
+      "code": "from studio_toolkit import *\n\nclear_scene()\nsetup_studio(bg_color=(0.04, 0.045, 0.065), add_pedestal=True)\n\n# Define materials\nbody_material = make_material(\"Body Material\", color=(0.2, 0.2, 0.2, 1), metallic=0.5, roughness=0.3)\neye_material = make_material(\"Eye Material\", color=(1, 1, 1, 1), metallic=0.8, roughness=0.1)\nlight_material = make_material(\"Light Material\", color=(1, 1, 1, 1), emission=(10, 10, 10), emission_strength=10)\n\n# Create body parts\ncreate_organic_part(\"Head\", [{\"loc\": (0, 0, 1.62), \"scale\": (0.2, 0.2, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=body_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Chest\", [{\"loc\": (0, 0, 1.28), \"scale\": (0.3, 0.2, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=body_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Pelvis\", [{\"loc\": (0, 0, 0.88), \"scale\": (0.3, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=body_material, resolution=0.03, smooth_iters=5)\n\n# Create limbs\nsculpt_limb(\"Left Arm\", start=(0, 0, 1.46), end=(0, -0.5, 1.46), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=body_material)\nsculpt_limb(\"Right Arm\", start=(0, 0, 1.46), end=(0, -0.5, 1.46), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=body_material)\nsculpt_limb(\"Left Leg\", start=(0, 0, 0.88), end=(0, -0.5, 0.88), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=body_material)\nsculpt_limb(\"Right Leg\", start=(0, 0, 0.88), end=(0, -0.5, 0.88), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=body_material)\n\n# Create eyes\nadd_part(\"Left Eye\", shape=\"sphere\", loc=(0.05, 0.15, 1.73), rot_deg=(0, 0, 0), scale=(0.02, 0.02, 0.02), material=eye_material, smooth=True)\nadd_part(\"Right Eye\", shape=\"sphere\", loc=(-0.05, 0.15, 1.73), rot_deg=(0, 0, 0), scale=(0.02, 0.02, 0.02), material=eye_material, smooth=True)\n\n# Create nose\nadd_part(\"Nose\", shape=\"cone\", loc=(0, 0.18, 1.75), rot_deg=(0, 0, 0), scale=(0.01, 0.03, 0.01), material=body_material, smooth=True)\n\n# Create eyebrows\nadd_part(\"Left Eyebrow\", shape=\"curve\", loc=(0.05, 0.2, 1.73), rot_deg=(0, 0, 0), scale=(0.01, 0.02, 0.01), material=body_material, smooth=True)\nadd_part(\"Right Eyebrow\", shape=\"curve\", loc=(-0.05, 0.2, 1.73), rot_deg=(0, 0, 0), scale=(0.01, 0.02, 0.01), material=body_material, smooth=True)\n\n# Create mouth\nadd_part(\"Mouth\", shape=\"curve\", loc=(0, 0.1, 1.68), rot_deg=(0, 0, 0), scale=(0.02, 0.01, 0.01), material=body_material, smooth=True)\n\n# Create fingers\nsculpt_limb(\"Left Finger 1\", start=(0, -0.5, 1.46), end=(0, -0.6, 1.46), r_start=0.02, r_mid=0.025, r_end=0.02, steps=4, material=body_material)\nsculpt_limb(\"Left Finger 2\", start=(0, -0.6, 1.46), end=(0, -0.7, 1.46), r_start=0.02, r_mid=0.025, r_end=0.02, steps=4, material=body_material)\nsculpt_limb(\"Left Finger 3\", start=(0, -0.7, 1.46), end=(0, -0.8, 1.46), r_start=0.02, r_mid=0.025, r_end=0.02, steps=4, material=body_material)\nsculpt_limb(\"Right Finger 1\", start=(0, -0.5, 1.46), end=(0, -0.6, 1.46), r_start=0.02, r_mid=0.025, r_end=0.02, steps=4, material=body_material)\nsculpt_limb(\"Right Finger 2\", start=(0, -0.6, 1.46), end=(0, -0.7, 1.46), r_start=0.02, r_mid=0.025, r_end=0.02, steps=4, material=body_material)\nsculpt_limb(\"Right Finger 3\", start=(0, -0.7, 1.46), end=(0, -0.8, 1.46), r_start=0.02, r_mid=0.025, r_end=0.02, steps=4, material=body_material)\n\n# Create light\nadd_part(\"Light\", shape=\"sphere\", loc=(0, 2, 2), rot_deg=(0, 0, 0), scale=(0.1, 0.1, 0.1), material=light_material, smooth=True)\n\n# Animate the robot\nanimate_rotation(create_pivot(\"Head Pivot\", loc=(0, 0, 1.62)), {10: (0, 0, 0), 20: (0, 10, 0), 30: (0, 0, 0)})\nanimate_location(create_pivot(\"Arm Pivot\", loc=(0, 0, 1.46)), {10: (0, 0, 0), 20: (0, -0.5, 0), 30: (0, 0, 0)})",
+      "score": 8.5,
+      "saved_at": "2026-12-14 22:52:05"
+    },
+    {
+      "prompt": "سيارة رياضية انسيابية حمراء بإطارات سوداء ومصابيح مضيئة تتحرك للأمام",
+      "prompt_norm": "سياره رياضيه انسيابيه حمراء باطارات سوداء ومصابيح مضيئه تتحرك للامام",
+      "tokens": [
+        "انسيابيه",
+        "حمراء",
+        "مضيئه",
+        "سوداء",
+        "ومصابيح",
+        "باطارات",
+        "سياره",
+        "للامام",
+        "تتحرك",
+        "رياضيه"
+      ],
+      "code": "from studio_toolkit import *\n\n# Clear the scene\nclear_scene()\n\n# Setup studio with a black background and a pedestal\nsetup_studio(bg_color=(0.0, 0.0, 0.0), add_pedestal=True)\n\n# Create materials\nred_material = make_material(\"Red\", color=(1.0, 0.0, 0.0, 1.0))\nblack_material = make_material(\"Black\", color=(0.0, 0.0, 0.0, 1.0))\nwhite_material = make_material(\"White\", color=(1.0, 1.0, 1.0, 1.0))\nmetallic_black_material = make_material(\"Metallic Black\", color=(0.0, 0.0, 0.0, 1.0), metallic=1.0)\nemissive_white_material = make_material(\"Emissive White\", color=(1.0, 1.0, 1.0, 1.0), emission=(1.0, 1.0, 1.0), emission_strength=10.0)\n\n# Create the car body\ncar_body = create_organic_part(\"Car Body\", [\n    {\"loc\": (0, 0, 0), \"scale\": (2, 1, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"},\n    {\"loc\": (0, 0, 0.5), \"scale\": (2, 0.5, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}\n], material=red_material, resolution=0.03, smooth_iters=5)\n\n# Create the car wheels\nwheel_material = make_material(\"Wheel Material\", color=(0.5, 0.5, 0.5, 1.0), roughness=0.2)\nwheel1 = create_organic_part(\"Wheel 1\", [\n    {\"loc\": (-1, -0.5, -0.25), \"scale\": (0.5, 0.5, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}\n], material=wheel_material, resolution=0.03, smooth_iters=5)\nwheel2 = create_organic_part(\"Wheel 2\", [\n    {\"loc\": (1, -0.5, -0.25), \"scale\": (0.5, 0.5, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}\n], material=wheel_material, resolution=0.03, smooth_iters=5)\n\n# Create the car frame\nframe_material = make_material(\"Frame Material\", color=(0.0, 0.0, 0.0, 1.0), metallic=1.0)\nframe = create_organic_part(\"Frame\", [\n    {\"loc\": (-1, 0.5, 0.25), \"scale\": (0.1, 1, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"},\n    {\"loc\": (1, 0.5, 0.25), \"scale\": (0.1, 1, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"},\n    {\"loc\": (0, 1, 0.25), \"scale\": (2, 0.1, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}\n], material=frame_material, resolution=0.03, smooth_iters=5)\n\n# Create the headlights\nheadlight_material = make_material(\"Headlight Material\", color=(1.0, 1.0, 1.0, 1.0), emission=(1.0, 1.0, 1.0), emission_strength=10.0)\nheadlight1 = create_organic_part(\"Headlight 1\", [\n    {\"loc\": (-1.5, 0.75, 0.25), \"scale\": (0.2, 0.2, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}\n], material=headlight_material, resolution=0.03, smooth_iters=5)\nheadlight2 = create_organic_part(\"Headlight 2\", [\n    {\"loc\": (1.5, 0.75, 0.25), \"scale\": (0.2, 0.2, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}\n], material=headlight_material, resolution=0.03, smooth_iters=5)\n\n# Animate the headlights to move forward\nanimate_rotation(headlight1, {1: (0, 0, 0), 10: (0, 0, 10)})\nanimate_rotation(headlight2, {1: (0, 0, 0), 10: (0, 0, 10)})",
+      "score": 6.6,
+      "saved_at": "2026-12-14 22:53:39"
+    },
+    {
+      "prompt": "اصنع رجل بعضلات ويكون وسيم",
+      "prompt_norm": "اصنع رجل بعضلات ويكون وسيم",
+      "tokens": [
+        "وسيم",
+        "ويكون",
+        "بعضلات",
+        "رجل"
+      ],
+      "code": "from studio_toolkit import *\n\nclear_scene()\nsetup_studio(bg_color=(0.04, 0.045, 0.065), add_pedestal=True)\n\n# Materials\nblue_material = make_material(\"Blue Material\", color=(0.0, 0.0, 1.0, 1), metallic=0.0, roughness=0.45)\nskin_material = make_material(\"Skin Material\", color=(1.0, 0.8, 0.6, 1), metallic=0.0, roughness=0.3)\nshirt_material = make_material(\"Shirt Material\", color=(0.2, 0.2, 0.7, 1), metallic=0.0, roughness=0.2)\nshorts_material = make_material(\"Shorts Material\", color=(0.1, 0.1, 0.1, 1), metallic=0.0, roughness=0.5)\nshoe_material = make_material(\"Shoe Material\", color=(0.8, 0.8, 0.8, 1), metallic=0.0, roughness=0.1)\n\n# Body\ncreate_organic_part(\"Torso\", [{\"loc\": (0, 0, 1.1), \"scale\": (0.5, 0.3, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Head\", [{\"loc\": (0, 0, 1.73), \"scale\": (0.2, 0.2, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Chest\", [{\"loc\": (0, 0, 1.3), \"scale\": (0.6, 0.2, 0.4), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Abs\", [{\"loc\": (0, 0, 1.15), \"scale\": (0.4, 0.1, 0.2), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Legs\nsculpt_limb(\"Thigh\", start=(0.26, 0, 0.5), end=(0.26, 0, 0.94), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Calf\", start=(0.26, 0, 0.94), end=(0.26, 0, 0.50), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\nsculpt_limb(\"Thigh\", start=(-0.26, 0, 0.5), end=(-0.26, 0, 0.94), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Calf\", start=(-0.26, 0, 0.94), end=(-0.26, 0, 0.50), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\n\n# Arms\nsculpt_limb(\"Upper Arm\", start=(0.26, 0, 1.46), end=(0.26, 0, 1.52), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Forearm\", start=(0.26, 0, 1.52), end=(0.26, 0, 1.62), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\nsculpt_limb(\"Upper Arm\", start=(-0.26, 0, 1.46), end=(-0.26, 0, 1.52), r_start=0.08, r_mid=0.095, r_end=0.06, steps=8, material=skin_material)\nsculpt_limb(\"Forearm\", start=(-0.26, 0, 1.52), end=(-0.26, 0, 1.62), r_start=0.06, r_mid=0.075, r_end=0.05, steps=8, material=skin_material)\n\n# Shirt\ncreate_organic_part(\"Shirt\", [{\"loc\": (0, 0, 1.2), \"scale\": (0.7, 0.4, 0.5), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shirt_material, resolution=0.03, smooth_iters=5)\n\n# Shorts\ncreate_organic_part(\"Shorts\", [{\"loc\": (0, 0, 1.0), \"scale\": (0.6, 0.2, 0.4), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shorts_material, resolution=0.03, smooth_iters=5)\n\n# Shoes\ncreate_organic_part(\"Shoe\", [{\"loc\": (0.26, 0, 0.12), \"scale\": (0.1, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shoe_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Shoe\", [{\"loc\": (-0.26, 0, 0.12), \"scale\": (0.1, 0.1, 0.1), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=shoe_material, resolution=0.03, smooth_iters=5)\n\n# Eyes\ncreate_organic_part(\"Eye\", [{\"loc\": (0.05, 0.05, 1.73), \"scale\": (0.02, 0.02, 0.02), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Eye\", [{\"loc\": (-0.05, 0.05, 1.73), \"scale\": (0.02, 0.02, 0.02), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Nose\ncreate_organic_part(\"Nose\", [{\"loc\": (0, 0.05, 1.73), \"scale\": (0.01, 0.01, 0.01), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Hair\ncreate_organic_part(\"Hair\", [{\"loc\": (0.05, 0.1, 1.73), \"scale\": (0.05, 0.05, 0.05), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\ncreate_organic_part(\"Hair\", [{\"loc\": (-0.05, 0.1, 1.73), \"scale\": (0.05, 0.05, 0.05), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Belt\ncreate_organic_part(\"Belt\", [{\"loc\": (0, 0.1, 1.1), \"scale\": (0.2, 0.02, 0.05), \"rot\": (0, 0, 0), \"type\": \"ELLIPSOID\"}], material=skin_material, resolution=0.03, smooth_iters=5)\n\n# Eyes Animation\nanimate_rotation(create_pivot(\"Eye Pivot\", loc=(0.05, 0.05, 1.73)), {1: (0, 0, 0), 10: (0, 10, 0), 20: (0, 0, 0)})\nanimate_rotation(create_pivot(\"Eye Pivot\", loc=(-0.05, 0.05, 1.73)), {1: (0, 0, 0), 10: (-10, 0, 0), 20: (0, 0, 0)})",
+      "score": 8.5,
+      "saved_at": "2026-12-14 22:44:16"
+    }
+  ],
+  "art_lessons": [
+    {
+      "topic": "رجل رياضي بعضلات قوية يرتدي شورت أزرق ويستعرض عضلات ذراعيه",
+      "tokens": [
+        "رياضي",
+        "قويه",
+        "عضلات",
+        "يرتدي",
+        "شورت",
+        "ويستعرض",
+        "بعضلات",
+        "رجل",
+        "ازرق",
+        "ذراعيه"
+      ],
+      "lesson": "Always connect limbs via sculpt_limb with >=12 detailed parts, >=4 PBR materials, and upright proportions.",
+      "saved_at": "2026-12-14 22:40:52"
+    }
+  ]
+}
